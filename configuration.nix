@@ -29,7 +29,12 @@ in
   };
 
   networking.hostName = "nnonix";
-  networking.networkmanager.enable = true;
+  networking.networkmanager = {
+    enable = true;
+    wifi.backend = "iwd";
+  };
+  networking.wireless.iwd.enable = true;
+  networking.wireless.enable = false;
 
   time.timeZone = "Asia/Jakarta";
 
@@ -292,6 +297,7 @@ in
   };
 
   security.polkit.enable = true;
+  security.pam.services.swaylock = { };
 
   xdg.portal = {
     enable = true;
@@ -303,6 +309,13 @@ in
       "org.freedesktop.impl.portal.FileChooser" = "termfilechooser";
     };
   };
+
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 16 * 1024;
+    }
+  ];
 
   # If you want nvidia seperated on a different nix-build
   # specialisation = {

@@ -36,6 +36,7 @@ let
     "mako"
     "mpv"
     "opencode"
+    "swaylock"
   ];
 
   baseConfigs = builtins.listToAttrs (
@@ -122,12 +123,12 @@ in
     nodejs
     gcc
     tree-sitter
-    astro-language-server
+    pkgsUnstable.astro-language-server
     typescript-language-server
-    tailwindcss-language-server
-    vscode-langservers-extracted # HTML/CSS/JSON/ESLint
-    biome
-    lua-language-server
+    pkgsUnstable.tailwindcss-language-server
+    pkgsUnstable.vscode-langservers-extracted # HTML/CSS/JSON/ESLint
+    pkgsUnstable.biome
+    pkgsUnstable.lua-language-server
     prettier
     prettierd
     eslint_d
@@ -137,22 +138,22 @@ in
     groovy-language-server
     stylelint
     pyright
-    ruff
+    pkgsUnstable.ruff
     bash-language-server
     beautysh
     shellcheck
     dotenv-linter
     marksman
-    markdownlint-cli2
+    pkgsUnstable.markdownlint-cli2
     yaml-language-server
     yamllint
     nil
     nixfmt-rs
     # npm-groovy-lint
-    tombi
-    kulala-fmt
+    pkgsUnstable.tombi
+    pkgsUnstable.kulala-fmt
 
-    kitty
+    pkgsUnstable.kitty
     foot
     mpv
     fuzzel
@@ -170,18 +171,20 @@ in
 
     starship
     zoxide
-    fzf
+    pkgsUnstable.fzf
     duf
     eza
-    dua
+    pkgsUnstable.dua
     fd
     bat
-    lazygit
+    pkgsUnstable.lazygit
     bluetui
     btop
-    fastfetch
+    pkgsUnstable.fastfetch
     pkgsUnstable.opencode
     impala
+    delta
+    wlr-randr
 
   ];
 }
