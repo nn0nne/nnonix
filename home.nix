@@ -2,6 +2,7 @@
   config,
   pkgs,
   inputs,
+  lib,
   ...
 }:
 
@@ -48,31 +49,51 @@ let
       };
     }) configs
   );
+
+  appsToHide = [
+    "nvim"
+    "org.fcitx.fcitx5-migrator"
+    "org.fcitx.Fcitx5"
+    "mpv"
+    "kitty"
+    "kbd-layout-viewer5"
+    "footclient"
+    "foot"
+    "foot-server"
+    "fnott"
+    "fcitx5-configtool"
+    "btop"
+    "com.cloudflare.WarpTaskbar"
+    "nixos-manual"
+    "yazi"
+  ];
+
+  hiddenEntries = lib.genAttrs appsToHide (name: {
+    name = name;
+    # exec = "";
+    settings = {
+      NoDisplay = "true";
+    };
+  });
 in
 {
   home.username = "nnonne";
   home.homeDirectory = "/home/nnonne";
   home.stateVersion = "26.05";
-  home.sessionVariables.TERMCMD = "foot --class=file_chooser";
+  home.sessionVariables = {
+    # TERMCMD = "foot --class=file_chooser";
+    GTK_THEME = "vague-gtk";
+  };
 
-  xdg.configFile = baseConfigs // {
-    "xdg-desktop-portal-termfilechooser/config" = {
-      enable = true;
-      force = true;
-      text = ''
-        [filechooser]
-        cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
-        default_dir=$HOME/Downloads
-        env=TERMCMD=foot --app-id="filepicker" -e
-        open_mode=suggested
-        save_mode=suggested
-      '';
-    };
+  xdg.configFile = baseConfigs;
+  xdg.userDirs = {
+    enable = true;
+    createDirectories = true;
   };
 
   programs.git = {
     enable = true;
-    extraConfig = {
+    settings = {
       include.path = "~/.config/git/config.secret";
       includeIf."gitdir:~/projects/work/".path = "~/.config/git/config-work.secret";
     };
@@ -105,9 +126,9 @@ in
   services.lxqt-policykit-agent.enable = true;
   services.udiskie = {
     enable = true;
-    automount = true; # Automatically mount new devices when plugged in
-    notify = true; # Show notifications via your notification daemon (e.g., dunst, mako)
-    tray = "never"; # Show tray icon only when a device is available (options: always, auto, never)
+    automount = true;
+    notify = true;
+    tray = "never";
   };
   services.easyeffects.enable = true;
   services.cliphist = {
@@ -161,6 +182,7 @@ in
     mako
     wbg
     swaylock-effects
+    # libreoffice-collabora #TODO
 
     libnotify
     wayfreeze
@@ -185,6 +207,59 @@ in
     impala
     delta
     wlr-randr
+    mediainfo
+    trash-cli
+    rich-cli
+    exiftool
+    p7zip
+    gnutar
+    gzip
+    xz
+    bzip2
+    zstd
+    lz4
+    poppler-utils
+    glib
 
   ];
+
+  gtk = {
+    enable = true;
+    theme = {
+      name = "vague-gtk";
+      package = pkgs.buildEnv {
+        name = "vague-gtk";
+        paths = [
+          (pkgs.stdenvNoCC.mkDerivation {
+            pname = "vague-gtk";
+            version = "main";
+
+            src = pkgs.fetchFromGitHub {
+              owner = "vague-theme";
+              repo = "vague-gtk";
+              rev = "main";
+              sha256 = "sha256-e76bW8cKjiIwmb6e7/wbXfoB4Fwu8SOs1gLrtzqQRe4=";
+            };
+
+            dontBuild = true;
+
+            installPhase = ''
+              mkdir -p $out/share/themes/vague-gtk
+              cp -r * $out/share/themes/vague-gtk/
+            '';
+          })
+        ];
+      };
+    };
+    gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
+    gtk4.extraConfig.gtk-application-prefer-dark-theme = 1;
+  };
+
+  dconf.settings = {
+    "org/gnome/desktop/interface" = {
+      color-scheme = "prefer-dark";
+    };
+  };
+
+  xdg.desktopEntries = hiddenEntries;
 }

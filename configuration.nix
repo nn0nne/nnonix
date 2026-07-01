@@ -60,6 +60,7 @@ in
   services.fwupd.enable = true;
   services.fstrim.enable = true;
   services.thermald.enable = true;
+  services.gvfs.enable = true;
   services.cloudflare-warp.enable = true;
   services.tlp = {
     enable = true;
@@ -190,6 +191,7 @@ in
   users.users."nnonne" = {
     isNormalUser = true;
     description = "nnonne";
+    createHome = true;
     extraGroups = [
       "networkmanager"
       "wheel"
@@ -230,6 +232,14 @@ in
   fonts.packages = with pkgs; [
     nerd-fonts.fantasque-sans-mono
   ];
+  fonts.fontconfig = {
+    enable = true;
+    defaultFonts = {
+      sansSerif = [ "Noto Sans CJK JP" ];
+      serif = [ "Noto Serif CJK JP" ];
+      monospace = [ "FantasqueSansM Nerd Font" ];
+    };
+  };
 
   nix.settings.experimental-features = [
     "nix-command"
@@ -241,6 +251,7 @@ in
     enableSSHSupport = true;
   };
   programs.mango.enable = true;
+  programs.dconf.enable = true;
   programs.zsh = {
     enable = true;
     enableCompletion = false;
@@ -284,7 +295,7 @@ in
   hardware.graphics.enable = true;
   hardware.nvidia = {
     modesetting.enable = true;
-    open = false;
+    open = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
     prime = {
       offload = {
@@ -304,9 +315,11 @@ in
     wlr.enable = true;
     extraPortals = with pkgsUnstable; [
       xdg-desktop-portal-termfilechooser
+      pkgs.xdg-desktop-portal-gtk
     ];
     config.common = {
       "org.freedesktop.impl.portal.FileChooser" = "termfilechooser";
+      "org.freedesktop.impl.portal.Settings" = "gtk";
     };
   };
 
@@ -315,6 +328,14 @@ in
       device = "/var/lib/swapfile";
       size = 16 * 1024;
     }
+  ];
+
+  systemd.tmpfiles.rules = [
+    "d      /home/nnonne/Downloads    0755  nnonne  wheel  -    -"
+    "h      /home/nnonne/Downloads    -     -       -      -    +C"
+
+    "d      /home/nnonne/Desktop      0755  nnonne  wheel  -    -"
+    "h      /home/nnonne/Desktop      -     -       -      -    +C"
   ];
 
   # If you want nvidia seperated on a different nix-build
