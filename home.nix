@@ -11,7 +11,6 @@ let
     system = pkgs.stdenv.hostPlatform.system;
     config = {
       allowUnfree = true;
-      # allowUnsupportedSystem = true;
     };
   };
 
@@ -53,8 +52,8 @@ let
   appsToHide = [
     "nvim"
     "org.fcitx.fcitx5-migrator"
-    "org.fcitx.Fcitx5"
     "mpv"
+    "org.fcitx.Fcitx5"
     "kitty"
     "kbd-layout-viewer5"
     "footclient"
@@ -66,11 +65,12 @@ let
     "com.cloudflare.WarpTaskbar"
     "nixos-manual"
     "yazi"
+    "com.github.wwmm.easyeffects"
+    "nvidia-settings"
   ];
 
   hiddenEntries = lib.genAttrs appsToHide (name: {
     name = name;
-    # exec = "";
     settings = {
       NoDisplay = "true";
     };
@@ -81,61 +81,37 @@ in
   home.homeDirectory = "/home/nnonne";
   home.stateVersion = "26.05";
   home.sessionVariables = {
-    # TERMCMD = "foot --class=file_chooser";
     GTK_THEME = "vague-gtk";
   };
 
-  xdg.configFile = baseConfigs;
+  xdg.configFile = baseConfigs // {
+    "xdg-desktop-portal-termfilechooser/config" = {
+      enable = true;
+      force = true;
+      text = ''
+        [filechooser]
+        cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
+        default_dir=$HOME/Downloads
+        env=TERMCMD=foot --app-id="filepicker" -e
+        open_mode=suggested
+        save_mode=suggested
+      '';
+    };
+  };
   xdg.userDirs = {
     enable = true;
     createDirectories = true;
+    templates = null;
+    publicShare = null;
   };
 
   programs.git = {
     enable = true;
     settings = {
       include.path = "~/.config/git/config.secret";
-      includeIf."gitdir:~/projects/work/".path = "~/.config/git/config-work.secret";
     };
   };
   programs.gh.enable = true;
-
-  i18n.inputMethod = {
-    enable = true;
-    type = "fcitx5";
-    fcitx5 = {
-      waylandFrontend = true;
-      ignoreUserConfig = true;
-      addons = with pkgs; [
-        fcitx5-mozc
-      ];
-      settings = {
-        inputMethod = {
-          "Groups/0" = {
-            Name = "Default";
-            "Default Layout" = "us";
-            DefaultIM = "keyboard-us";
-          };
-          "Groups/0/Items/0".Name = "keyboard-us";
-          "Groups/0/Items/1".Name = "mozc";
-        };
-      };
-    };
-  };
-
-  services.lxqt-policykit-agent.enable = true;
-  services.udiskie = {
-    enable = true;
-    automount = true;
-    notify = true;
-    tray = "never";
-  };
-  services.easyeffects.enable = true;
-  services.cliphist = {
-    enable = true;
-    allowImages = true;
-  };
-  services.swayidle.enable = true;
 
   home.packages = with pkgs; [
 
@@ -156,6 +132,7 @@ in
     # jsonlint
     # markuplint
     # gradle-language-server
+    # npm-groovy-lint
     groovy-language-server
     stylelint
     pyright
@@ -170,9 +147,10 @@ in
     yamllint
     nil
     nixfmt-rs
-    # npm-groovy-lint
     pkgsUnstable.tombi
     pkgsUnstable.kulala-fmt
+
+    devenv
 
     pkgsUnstable.kitty
     foot
@@ -182,7 +160,17 @@ in
     mako
     wbg
     swaylock-effects
-    # libreoffice-collabora #TODO
+    lxqt.lxqt-policykit
+    udiskie
+    cliphist
+    swayidle
+    pkgsUnstable.easyeffects
+    (pkgsUnstable.qt6Packages.fcitx5-with-addons.override {
+      addons = with pkgsUnstable; [
+        fcitx5-mozc
+      ];
+    })
+    libreoffice-fresh
 
     libnotify
     wayfreeze
@@ -190,6 +178,7 @@ in
     slurp
     brightnessctl
     playerctl
+    wl-gammarelay-rs
 
     starship
     zoxide
@@ -220,6 +209,8 @@ in
     lz4
     poppler-utils
     glib
+    yazi
+    jq
 
   ];
 

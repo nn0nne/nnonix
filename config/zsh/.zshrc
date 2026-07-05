@@ -110,7 +110,7 @@ source "$ZDOTDIR/init.zsh"
 source "$ZDOTDIR/git.zsh"
 
 # Flutter
-source "$ZDOTDIR/flutter.zsh"
+# source "$ZDOTDIR/flutter.zsh"
 
 # fzf configuration
 source "$ZDOTDIR/fzf.zsh"
@@ -127,10 +127,13 @@ source "$ZDOTDIR/plugins.zsh"
 # Prompt/theme
 source "$ZDOTDIR/prompt.zsh"
 
-# pnpm
-export PNPM_HOME="/home/nnonne/.local/share/pnpm"
-case ":$PATH:" in
-    *":$PNPM_HOME/bin:"*) ;;
-    *) export PATH="$PNPM_HOME/bin:$PATH" ;;
-esac
-# pnpm end
+# Prompt/theme
+source "$ZDOTDIR/functions.zsh"
+
+# # pnpm
+# export PNPM_HOME="/home/nnonne/.local/share/pnpm"
+# case ":$PATH:" in
+#     *":$PNPM_HOME/bin:"*) ;;
+#     *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+# esac
+# # pnpm end

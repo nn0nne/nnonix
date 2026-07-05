@@ -6,3 +6,9 @@ eval "$(zoxide init zsh --cmd cd)"
 
 # Set up fzf for zsh
 source <(fzf --zsh)
+
+# Hook direnv
+# eval "$(direnv hook zsh)"
+
+# Hook devenv
+eval "$(devenv hook zsh)"

@@ -27,6 +27,7 @@ in
       maxGenerations = 10;
     };
   };
+  boot.supportedFilesystems = [ "ntfs" ];
 
   networking.hostName = "nnonix";
   networking.networkmanager = {
@@ -44,6 +45,7 @@ in
     layout = "us";
     variant = "";
   };
+  # services.tailscale.enable = true;
   services.pipewire = {
     enable = true;
     pulse.enable = true;
@@ -54,8 +56,33 @@ in
   };
   services.libinput.enable = true;
   services.printing.enable = true;
-  services.displayManager.ly.enable = true;
-  services.openssh.enable = true;
+  services.displayManager.ly = {
+    enable = true;
+    settings = {
+      session_log = ".local/state/ly-session.log";
+    };
+  };
+  # services.displayManager.sessionPackages = [
+  #   (
+  #     (pkgs.writeTextDir "share/wayland-sessions/mango.desktop" ''
+  #       [Desktop Entry]
+  #       Name=Mango
+  #       Comment=Mango Wayland Compositor
+  #       Exec=${pkgsUnstable.mangowc}/bin/mango
+  #       Type=Application
+  #     '')
+  #     // {
+  #       providedSessions = [ "mango" ];
+  #     }
+  #   )
+  # ];
+  services.openssh = {
+    enable = true;
+    extraConfig = ''
+      Match User *
+        ForceCommand systemd-inhibit --who="SSH Session" --why="Active remote developer" --what=idle --mode=block $SHELL -c "$SSH_ORIGINAL_COMMAND"
+    '';
+  };
   services.udisks2.enable = true;
   services.fwupd.enable = true;
   services.fstrim.enable = true;
@@ -69,12 +96,12 @@ in
       TLP_DISABLE_DEFAULTS = 0;
       TLP_WARN_LEVEL = 3;
       TLP_MSG_COLORS = "91 93 1 92";
-      TLP_AUTO_SWITCH = 0;
+      TLP_AUTO_SWITCH = 2;
       # TLP_PROFILE_AC="SAV"; # for 1.10.0
       # TLP_PROFILE_BAT="SAV"; # for 1.10.0
       # TLP_PROFILE_DEFAULT="SAV"; # for 1.10.0
       TLP_DEFAULT_MODE = "SAV";
-      TLP_PERSISTENT_DEFAULT = 1;
+      TLP_PERSISTENT_DEFAULT = 0;
       TLP_PS_IGNORE = "";
 
       SOUND_POWER_SAVE_ON_AC = 1;
@@ -109,12 +136,6 @@ in
       # INTEL_GPU_POWER_PROFILE_ON_AC="power_saving"; # for 1.10.0
       # INTEL_GPU_POWER_PROFILE_ON_BAT="power_saving"; # for 1.10.0
       # INTEL_GPU_POWER_PROFILE_ON_SAV="power_saving"; # for 1.10.0
-      INTEL_GPU_MIN_FREQ_ON_AC = 0;
-      INTEL_GPU_MIN_FREQ_ON_BAT = 0;
-      INTEL_GPU_MAX_FREQ_ON_AC = 0;
-      INTEL_GPU_MAX_FREQ_ON_BAT = 0;
-      INTEL_GPU_BOOST_FREQ_ON_AC = 0;
-      INTEL_GPU_BOOST_FREQ_ON_BAT = 0;
 
       NMI_WATCHDOG = 0;
 
@@ -122,7 +143,7 @@ in
       WIFI_PWR_ON_BAT = "on";
       WOL_DISABLE = "Y";
 
-      PLATFORM_PROFILE_ON_AC = "low-power";
+      PLATFORM_PROFILE_ON_AC = "balanced";
       PLATFORM_PROFILE_ON_BAT = "low-power";
       PLATFORM_PROFILE_ON_SAV = "low-power";
       MEM_SLEEP_ON_AC = "s2idle";
@@ -134,12 +155,6 @@ in
       CPU_SCALING_GOVERNOR_ON_AC = "powersave";
       CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
       CPU_SCALING_GOVERNOR_ON_SAV = "powersave";
-      CPU_SCALING_MIN_FREQ_ON_AC = 0;
-      CPU_SCALING_MAX_FREQ_ON_AC = 0;
-      CPU_SCALING_MIN_FREQ_ON_BAT = 0;
-      CPU_SCALING_MAX_FREQ_ON_BAT = 0;
-      CPU_SCALING_MIN_FREQ_ON_SAV = 0;
-      CPU_SCALING_MAX_FREQ_ON_SAV = 0;
       CPU_ENERGY_PERF_POLICY_ON_AC = "power";
       CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
       CPU_ENERGY_PERF_POLICY_ON_SAV = "power";
@@ -149,10 +164,10 @@ in
       CPU_MAX_PERF_ON_BAT = 60;
       CPU_MIN_PERF_ON_SAV = 0;
       CPU_MAX_PERF_ON_SAv = 40;
-      CPU_BOOST_ON_AC = 0;
+      CPU_BOOST_ON_AC = 1;
       CPU_BOOST_ON_BAT = 0;
       CPU_BOOST_ON_SAV = 0;
-      CPU_HWP_DYN_BOOST_ON_AC = 0;
+      CPU_HWP_DYN_BOOST_ON_AC = 1;
       CPU_HWP_DYN_BOOST_ON_BAT = 0;
       CPU_HWP_DYN_BOOST_ON_SAV = 0;
 
@@ -195,6 +210,8 @@ in
     extraGroups = [
       "networkmanager"
       "wheel"
+      "video"
+      "kvm"
     ];
     shell = pkgs.zsh;
   };
@@ -208,6 +225,7 @@ in
     inputs.helium.packages.${pkgs.system}.default
     wl-clipboard
     nbfc-linux
+    # pkgsUnstable.mangowc
   ];
 
   environment.etc."nbfc/nbfc.json".text = ''
@@ -241,17 +259,12 @@ in
     };
   };
 
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-
   programs.gnupg.agent = {
     enable = true;
     enableSSHSupport = true;
   };
-  programs.mango.enable = true;
   programs.dconf.enable = true;
+  programs.mango.enable = true;
   programs.zsh = {
     enable = true;
     enableCompletion = false;
@@ -286,12 +299,19 @@ in
     automatic = true;
     dates = [ "weekly" ];
   };
-  nix.settings.auto-optimise-store = true;
   nix.extraOptions = ''
     !include /home/nnonne/.config/nix/nix.conf
   '';
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    auto-optimise-store = true;
+  };
 
   services.xserver.videoDrivers = [ "nvidia" ];
+  services.xserver.desktopManager.runXdgAutostartIfNone = true;
   hardware.graphics.enable = true;
   hardware.nvidia = {
     modesetting.enable = true;
@@ -333,9 +353,6 @@ in
   systemd.tmpfiles.rules = [
     "d      /home/nnonne/Downloads    0755  nnonne  wheel  -    -"
     "h      /home/nnonne/Downloads    -     -       -      -    +C"
-
-    "d      /home/nnonne/Desktop      0755  nnonne  wheel  -    -"
-    "h      /home/nnonne/Desktop      -     -       -      -    +C"
   ];
 
   # If you want nvidia seperated on a different nix-build
@@ -353,6 +370,17 @@ in
   #     };
   #   };
   # };
+
+  fileSystems."/mnt/harddrive" = {
+    device = "/dev/disk/by-uuid/7AFEF567FEF51C57";
+    fsType = "ntfs3";
+    options = [
+      "uid=1000"
+      "gid=100"
+      "rw"
+      "nofail"
+    ];
+  };
 
   system.stateVersion = "26.05";
 }
