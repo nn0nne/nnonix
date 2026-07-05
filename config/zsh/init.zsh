@@ -12,3 +12,6 @@ source <(fzf --zsh)
 
 # Hook devenv
 eval "$(devenv hook zsh)"
+
+# starting up nix-index's command-not-found
+source /run/current-system/sw/etc/profile.d/command-not-found.sh

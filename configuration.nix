@@ -265,6 +265,8 @@ in
   };
   programs.dconf.enable = true;
   programs.mango.enable = true;
+  programs.nix-index.enable = true;
+  programs.nix-index-database.comma.enable = true;
   programs.zsh = {
     enable = true;
     enableCompletion = false;

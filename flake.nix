@@ -24,12 +24,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # yazi = {
-    #   url = "github:sxyazi/yazi";
-    # };
-
     nix-cachyos-kernel = {
       url = "github:xddxdd/nix-cachyos-kernel/release";
+    };
+
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
   };
@@ -39,8 +40,8 @@
       self,
       nixpkgs,
       home-manager,
-      # yazi,
       nix-cachyos-kernel,
+      nix-index-database,
       ...
     }@inputs:
     {
@@ -59,16 +60,6 @@
               backupFileExtension = "backup";
             };
           }
-          # (
-          #   { pkgs, ... }:
-          #   {
-          #     environment.systemPackages = [
-          #       (yazi.packages.${pkgs.system}.default.override {
-          #         _7zz = pkgs._7zz-rar; # Support for RAR extraction
-          #       })
-          #     ];
-          #   }
-          # )
           (
             { pkgs, ... }:
             {
@@ -79,6 +70,7 @@
             }
 
           )
+          nix-index-database.nixosModules.default
         ];
       };
     };
