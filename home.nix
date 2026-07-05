@@ -67,6 +67,12 @@ let
     "yazi"
     "com.github.wwmm.easyeffects"
     "nvidia-settings"
+    "math"
+    "base"
+    "calc"
+    "draw"
+    "impress"
+    "writer"
   ];
 
   hiddenEntries = lib.genAttrs appsToHide (name: {
