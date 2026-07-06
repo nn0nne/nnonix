@@ -96,11 +96,11 @@ in
       TLP_DISABLE_DEFAULTS = 0;
       TLP_WARN_LEVEL = 3;
       TLP_MSG_COLORS = "91 93 1 92";
-      TLP_AUTO_SWITCH = 2;
+      TLP_AUTO_SWITCH = 0;
       # TLP_PROFILE_AC="SAV"; # for 1.10.0
       # TLP_PROFILE_BAT="SAV"; # for 1.10.0
       # TLP_PROFILE_DEFAULT="SAV"; # for 1.10.0
-      TLP_DEFAULT_MODE = "SAV";
+      TLP_DEFAULT_MODE = "BAL";
       TLP_PERSISTENT_DEFAULT = 0;
       TLP_PS_IGNORE = "";
 
@@ -155,15 +155,15 @@ in
       CPU_SCALING_GOVERNOR_ON_AC = "powersave";
       CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
       CPU_SCALING_GOVERNOR_ON_SAV = "powersave";
-      CPU_ENERGY_PERF_POLICY_ON_AC = "power";
-      CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
+      CPU_ENERGY_PERF_POLICY_ON_AC = "balance_power";
+      CPU_ENERGY_PERF_POLICY_ON_BAT = "balance_power";
       CPU_ENERGY_PERF_POLICY_ON_SAV = "power";
       CPU_MIN_PERF_ON_AC = 0;
       CPU_MAX_PERF_ON_AC = 80;
       CPU_MIN_PERF_ON_BAT = 0;
-      CPU_MAX_PERF_ON_BAT = 60;
+      CPU_MAX_PERF_ON_BAT = 80;
       CPU_MIN_PERF_ON_SAV = 0;
-      CPU_MAX_PERF_ON_SAv = 40;
+      CPU_MAX_PERF_ON_SAv = 60;
       CPU_BOOST_ON_AC = 1;
       CPU_BOOST_ON_BAT = 0;
       CPU_BOOST_ON_SAV = 0;
@@ -234,6 +234,7 @@ in
 
   environment.sessionVariables = {
     ZDOTDIR = "$HOME/.config/zsh";
+    LIBVA_DRIVER_NAME = "iHD";
   };
 
   systemd.services.nbfc_service = {
@@ -271,6 +272,23 @@ in
     enable = true;
     enableCompletion = false;
   };
+  programs.obs-studio = {
+    enable = true;
+    package = (
+      pkgs.obs-studio.override {
+        cudaSupport = true;
+      }
+    );
+
+    plugins = with pkgs.obs-studio-plugins; [
+      wlrobs
+      obs-backgroundremoval
+      obs-pipewire-audio-capture
+      obs-gstreamer
+      obs-vkcapture
+    ];
+  };
+  programs.obs-studio.enableVirtualCamera = true;
 
   networking.firewall = {
     enable = true;
@@ -312,13 +330,26 @@ in
     auto-optimise-store = true;
   };
 
-  services.xserver.videoDrivers = [ "nvidia" ];
+  services.xserver.videoDrivers = [
+    "modesetting"
+    "nvidia"
+  ];
   services.xserver.desktopManager.runXdgAutostartIfNone = true;
-  hardware.graphics.enable = true;
+  hardware.graphics = {
+    enable = true;
+    extraPackages = with pkgs; [
+      intel-media-driver # For Broadwell (2014) or newer processors. LIBVA_DRIVER_NAME=iHD
+      intel-vaapi-driver # For older processors. LIBVA_DRIVER_NAME=i965
+    ];
+  };
   hardware.nvidia = {
     modesetting.enable = true;
+    powerManagement.enable = true;
+    powerManagement.finegrained = true;
     open = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
+    nvidiaSettings = true;
+    dynamicBoost.enable = true;
     prime = {
       offload = {
         enable = true;

@@ -73,6 +73,7 @@ let
     "draw"
     "impress"
     "writer"
+    "pcmanfm-desktop-pref"
   ];
 
   hiddenEntries = lib.genAttrs appsToHide (name: {
@@ -81,6 +82,7 @@ let
       NoDisplay = "true";
     };
   });
+
 in
 {
   home.username = "nnonne";
@@ -177,6 +179,10 @@ in
       ];
     })
     libreoffice-fresh
+    pcmanfm
+
+    osu-lazer-bin
+    etterna
 
     libnotify
     wayfreeze
@@ -220,6 +226,17 @@ in
 
   ];
 
+  home.pointerCursor = {
+    name = "Kitty";
+    size = 24;
+    gtk.enable = true;
+    x11.enable = true;
+    package = pkgs.runCommand "local-kitty-cursor" { } ''
+      mkdir -p $out/share/icons
+      ln -s /home/nnonne/dots/nnonix-dots/extras/Kitty $out/share/icons/Kitty
+    '';
+  };
+
   gtk = {
     enable = true;
     theme = {
@@ -248,6 +265,10 @@ in
         ];
       };
     };
+    iconTheme = {
+      name = "Papirus-Dark";
+      package = (pkgs.papirus-icon-theme.override { color = "black"; });
+    };
     gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
     gtk4.extraConfig.gtk-application-prefer-dark-theme = 1;
   };
@@ -258,5 +279,23 @@ in
     };
   };
 
-  xdg.desktopEntries = hiddenEntries;
+  xdg.desktopEntries = hiddenEntries // {
+    pcmanfm = {
+      type = "Application";
+      icon = "${config.home.homeDirectory}/.icons/Papirus-Dark/24x24/apps/folder_doc_q4os_startmenu.svg";
+      name = "PCMan File Manager";
+      genericName = "File Manager";
+      comment = "Browse the file system and manage the files";
+      categories = [
+        "GTK"
+        "System"
+        "Core"
+        "FileTools"
+        "FileManager"
+      ];
+      exec = "env GTK_THEME=Adwaita:dark pcmanfm %U";
+      startupNotify = true;
+      terminal = false;
+    };
+  };
 }
