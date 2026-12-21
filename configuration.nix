@@ -284,6 +284,7 @@ in {
     unzip
     xdg-utils
     perlPackages.FileMimeInfo # xdg-open (mode generic) butuh `mimetype`
+    vesktop
   ];
 
   environment.etc."nbfc/nbfc.json".text = ''
