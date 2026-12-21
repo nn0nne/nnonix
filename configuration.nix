@@ -401,6 +401,7 @@ in {
   };
 
   programs.steam.platformOptimizations.enable = true;
+  programs.gamemode.enable = true; # osu-stable memanggil gamemode lewat D-Bus
   nix.gc = {
     automatic = true;
     dates = "weekly";
@@ -418,6 +419,7 @@ in {
   services.xserver.desktopManager.runXdgAutostartIfNone = true;
   hardware.graphics = {
     enable = true;
+    enable32Bit = true; # osu-stable (wine/proton) butuh driver GL 32-bit
     extraPackages = with pkgs; [
       intel-media-driver
     ];
