@@ -1,77 +1,55 @@
 {
-  description = "Nnonne's";
+  description = "nnonne NixOS Config";
   inputs = {
-    nixpkgs = {
-      url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    nixpkgs-unstable = {
-      url = "github:NixOS/nixpkgs/nixos-unstable";
+    helium-flake = {
+      url = "github:oxcl/nix-flake-helium-browser";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
-
     mangowm = {
       url = "github:mangowm/mango";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+    yazi = {
+      url = "github:sxyazi/yazi";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    helium = {
-      url = "github:schembriaiden/helium-browser-nix-flake";
+    claude-code = {
+      url = "github:sadjow/claude-code-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    nix-cachyos-kernel = {
-      url = "github:xddxdd/nix-cachyos-kernel/release";
-    };
-
-    nix-index-database = {
-      url = "github:nix-community/nix-index-database";
+    pi = {
+      url = "github:lukasl-dev/pi.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
   };
-
-  outputs =
-    {
-      self,
-      nixpkgs,
-      home-manager,
-      nix-cachyos-kernel,
-      nix-index-database,
-      ...
-    }@inputs:
-    {
-      nixosConfigurations.nnonix = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./configuration.nix
-          home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              users.nnonne = import ./home.nix;
-              extraSpecialArgs = { inherit inputs; };
-              backupFileExtension = "backup";
-            };
-          }
-          (
-            { pkgs, ... }:
-            {
-              nixpkgs.overlays = [
-                nix-cachyos-kernel.overlays.pinned
-              ];
-              boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-lts-x86_64-v4;
-            }
-
-          )
-          nix-index-database.nixosModules.default
-        ];
-      };
+  outputs = {
+    self,
+    nixpkgs,
+    home-manager,
+    mangowm,
+    yazi,
+    claude-code,
+    ...
+  } @ inputs: {
+    nixosConfigurations.nnonne = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = {inherit inputs;};
+      modules = [
+        ./configuration.nix
+        home-manager.nixosModules.home-manager
+        {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          home-manager.extraSpecialArgs = {inherit inputs;};
+          home-manager.users.nnonne = import ./home.nix;
+          home-manager.backupFileExtension = "backup";
+        }
+      ];
     };
+  };
 }

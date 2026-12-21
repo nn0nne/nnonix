@@ -1,2 +1,5 @@
-config/nixsecrets/github-token
-config/kitty/remote-control.conf
+# zimfw: modul diunduh ulang oleh zimfw
+.config/zsh/.zim/
+.config/zsh/.zcompdump*
+*.zwc
+.config/nvim.bak/

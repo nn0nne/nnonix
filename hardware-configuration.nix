@@ -6,57 +6,71 @@
   lib,
   modulesPath,
   ...
-}:
-
-{
+}: {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
-  boot.initrd.availableKernelModules = [
-    "xhci_pci"
-    "vmd"
-    "ahci"
-    "nvme"
-    "usb_storage"
-    "sd_mod"
-  ];
-  boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-intel" ];
-  boot.extraModulePackages = [ ];
+  boot.initrd.availableKernelModules = ["xhci_pci" "vmd" "ahci" "nvme" "usb_storage" "sd_mod"];
+  boot.initrd.kernelModules = [];
+  boot.kernelModules = ["kvm-intel"];
+  boot.extraModulePackages = [];
 
   fileSystems."/" = {
-    device = "/dev/mapper/luks-0a3df835-3e4f-4874-93fc-91213eecba4c";
+    device = "/dev/disk/by-uuid/9d331f67-7bac-4045-9f58-9b2dee349991";
     fsType = "btrfs";
   };
 
-  boot.initrd.luks.devices."luks-0a3df835-3e4f-4874-93fc-91213eecba4c".device =
-    "/dev/disk/by-uuid/0a3df835-3e4f-4874-93fc-91213eecba4c";
-
   fileSystems."/home" = {
-    device = "/dev/mapper/luks-0a3df835-3e4f-4874-93fc-91213eecba4c";
+    device = "/dev/disk/by-uuid/9d331f67-7bac-4045-9f58-9b2dee349991";
     fsType = "btrfs";
-    options = [ "subvol=home" ];
+    options = ["subvol=home"];
   };
 
   fileSystems."/nix" = {
-    device = "/dev/mapper/luks-0a3df835-3e4f-4874-93fc-91213eecba4c";
+    device = "/dev/disk/by-uuid/9d331f67-7bac-4045-9f58-9b2dee349991";
     fsType = "btrfs";
-    options = [ "subvol=nix" ];
+    options = ["subvol=nix"];
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/1C50-8D8D";
+    device = "/dev/disk/by-uuid/5D5E-3D1D";
     fsType = "vfat";
+    options = ["fmask=0077" "dmask=0077"];
+  };
+
+  fileSystems."/home/nnonne/harddrive" = {
+    device = "/dev/disk/by-uuid/7AFEF567FEF51C57";
+    fsType = "ntfs3";
     options = [
-      "fmask=0077"
-      "dmask=0077"
+      "uid=1000"
+      "gid=100"
+      "rw"
+      "nofail"
     ];
   };
 
-  swapDevices = [ ];
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 16 * 1024;
+    }
+  ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+    settings = {
+      General = {
+        FastConnectable = "true";
+        Experimental = "true";
+      };
+      Policy = {
+        AutoEnable = "true";
+      };
+    };
+  };
 }

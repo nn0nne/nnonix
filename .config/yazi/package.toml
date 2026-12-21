@@ -1,0 +1,77 @@
+[[plugin.deps]]
+use = "boydaihungst/mediainfo"
+rev = "f6e4760"
+hash = "237ae537ad39db20746527fe719e2f16"
+
+[[plugin.deps]]
+use = "AminurAlam/yazi-plugins:spot"
+rev = "d46e17f"
+hash = "84e07a43ea3166ca4d6a33ec5c6827c3"
+
+[[plugin.deps]]
+use = "AminurAlam/yazi-plugins:spot-audio"
+rev = "d46e17f"
+hash = "4eb64572721410a8b05629de4c93dd38"
+
+[[plugin.deps]]
+use = "Rolv-Apneseth/starship"
+rev = "db3526e"
+hash = "31bd1e023226858a6dbb683b54eff1ba"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:mime-ext"
+rev = "67cefda"
+hash = "606a2b2f306ad947de3fc805ad9ecee3"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:git"
+rev = "67cefda"
+hash = "347cc6b190eb0c2fd60513cc7ae37412"
+
+[[plugin.deps]]
+use = "Lil-Dank/lazygit"
+rev = "e73fd74"
+hash = "6ea5f37c7f219671ec504cb8311f889d"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:full-border"
+rev = "67cefda"
+hash = "17ebde15c4349f90aedbc45984b98db2"
+
+[[plugin.deps]]
+use = "AnirudhG07/rich-preview"
+rev = "02597c4"
+hash = "33982a6e2d6df07619a2a0fc163a0950"
+
+[[plugin.deps]]
+use = "AminurAlam/yazi-plugins:preview-git"
+rev = "d46e17f"
+hash = "ca181f8168078f5edaa36d9e6c1b7c64"
+
+[[plugin.deps]]
+use = "jessefarinacci/confirm-quit"
+rev = "6fec416"
+hash = "c6cce44dacc7d1d93b6604f15cdcc539"
+
+[[plugin.deps]]
+use = "KKV9/compress"
+rev = "80e5268"
+hash = "868db729374b97871bc30b96d0e9061f"
+
+[[plugin.deps]]
+use = "grappas/wl-clipboard"
+rev = "8cc5524"
+hash = "5c587834c274dca9059092714ece1f18"
+
+[[plugin.deps]]
+use = "ryanda/video-grid"
+rev = "9274cba"
+hash = "74a763c400ba68e2affb23e5cfbfedcf"
+
+[[plugin.deps]]
+use = "durelius/yazi-lsp-info"
+rev = "a6a8589"
+hash = "d64b82faaaece1e955748cc0f7f98e81"
+
+[flavor]
+deps = []

@@ -1,0 +1,11 @@
+#!/bin/sh
+# gammastep hook: gammastep calls this as `theme period-changed <old> <new>`
+# whenever it flips between daytime / transition / night (and at startup with
+# <old>=none). Hand it to the theme switcher, which reuses gammastep's own
+# schedule; the `tick` action ignores the call while a manual theme is pinned.
+case "${1:-}" in
+  period-changed)
+    [ -x "$HOME/.config/theme/theme" ] &&
+      "$HOME/.config/theme/theme" tick >/dev/null 2>&1 &
+    ;;
+esac

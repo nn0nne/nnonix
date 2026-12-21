@@ -1,22 +1,18 @@
 {
   config,
+  lib,
   pkgs,
   inputs,
   ...
-}:
-
-let
-  pkgsUnstable = import inputs.nixpkgs-unstable {
-    system = pkgs.stdenv.hostPlatform.system;
-    config = {
-      allowUnfree = true;
-      # allowUnsupportedSystem = true;
-    };
+}: let
+  system = pkgs.stdenv.hostPlatform.system;
+  yaziCustom = inputs.yazi.packages.${system}.default.override {
+    _7zz = pkgs._7zz-rar; # Support untuk ekstrak RAR
   };
-in
-{
+in {
   imports = [
     ./hardware-configuration.nix
+    ./agents.nix
     inputs.mangowm.nixosModules.mango
   ];
 
@@ -27,15 +23,18 @@ in
       maxGenerations = 10;
     };
   };
-  boot.supportedFilesystems = [ "ntfs" ];
 
-  networking.hostName = "nnonix";
-  networking.networkmanager = {
-    enable = true;
-    wifi.backend = "iwd";
+  networking = {
+    hostName = "nnonix";
+    networkmanager = {
+      enable = false;
+      wifi.backend = "iwd";
+    };
+    wireless = {
+      iwd.enable = true;
+      enable = false;
+    };
   };
-  networking.wireless.iwd.enable = true;
-  networking.wireless.enable = false;
 
   time.timeZone = "Asia/Jakarta";
 
@@ -45,44 +44,17 @@ in
     layout = "us";
     variant = "";
   };
-  # services.tailscale.enable = true;
   services.pipewire = {
     enable = true;
     pulse.enable = true;
   };
   services.ananicy = {
     enable = true;
-    package = pkgs.ananicy-cpp; # The faster C++ rewrite
+    package = pkgs.ananicy-cpp;
+    rulesProvider = pkgs.ananicy-rules-cachyos;
   };
   services.libinput.enable = true;
   services.printing.enable = true;
-  services.displayManager.ly = {
-    enable = true;
-    settings = {
-      session_log = ".local/state/ly-session.log";
-    };
-  };
-  # services.displayManager.sessionPackages = [
-  #   (
-  #     (pkgs.writeTextDir "share/wayland-sessions/mango.desktop" ''
-  #       [Desktop Entry]
-  #       Name=Mango
-  #       Comment=Mango Wayland Compositor
-  #       Exec=${pkgsUnstable.mangowc}/bin/mango
-  #       Type=Application
-  #     '')
-  #     // {
-  #       providedSessions = [ "mango" ];
-  #     }
-  #   )
-  # ];
-  services.openssh = {
-    enable = true;
-    extraConfig = ''
-      Match User *
-        ForceCommand systemd-inhibit --who="SSH Session" --why="Active remote developer" --what=idle --mode=block $SHELL -c "$SSH_ORIGINAL_COMMAND"
-    '';
-  };
   services.udisks2.enable = true;
   services.fwupd.enable = true;
   services.fstrim.enable = true;
@@ -152,14 +124,14 @@ in
       CPU_DRIVER_OPMODE_ON_AC = "passive";
       CPU_DRIVER_OPMODE_ON_BAT = "passive";
       CPU_DRIVER_OPMODE_ON_SAV = "passive";
-      CPU_SCALING_GOVERNOR_ON_AC = "powersave";
-      CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
-      CPU_SCALING_GOVERNOR_ON_SAV = "powersave";
+      CPU_SCALING_GOVERNOR_ON_AC = "schedutil";
+      CPU_SCALING_GOVERNOR_ON_BAT = "schedutil";
+      CPU_SCALING_GOVERNOR_ON_SAV = "schedutil";
       CPU_ENERGY_PERF_POLICY_ON_AC = "balance_power";
       CPU_ENERGY_PERF_POLICY_ON_BAT = "balance_power";
       CPU_ENERGY_PERF_POLICY_ON_SAV = "power";
       CPU_MIN_PERF_ON_AC = 0;
-      CPU_MAX_PERF_ON_AC = 80;
+      CPU_MAX_PERF_ON_AC = 90;
       CPU_MIN_PERF_ON_BAT = 0;
       CPU_MAX_PERF_ON_BAT = 80;
       CPU_MIN_PERF_ON_SAV = 0;
@@ -197,35 +169,121 @@ in
       USB_EXCLUDE_WWAN = 0;
       USB_ALLOWLIST = "5555:6666 7777:8888";
     };
-    pd = {
-      enable = true;
-    };
-    package = pkgs.tlp.override { enableRDW = config.networking.networkmanager.enable; };
+    pd.enable = true;
+    package = pkgs.tlp.override {enableRDW = config.networking.networkmanager.enable;};
   };
 
   users.users."nnonne" = {
     isNormalUser = true;
     description = "nnonne";
     createHome = true;
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-      "video"
-      "kvm"
-    ];
+    extraGroups = ["networkmanager" "wheel" "video" "kvm" "docker"];
     shell = pkgs.zsh;
   };
 
   nixpkgs.config.allowUnfree = true;
 
+  nixpkgs.overlays = [
+    inputs.helium-flake.overlays.default
+    inputs.claude-code.overlays.default
+  ];
+
+  environment.variables.GTK_THEME = "catppuccin-mocha-blue-standard";
+  environment.variables.XCURSOR_THEME = "Catppuccin-Mocha-Blue";
+  environment.variables.XCURSOR_SIZE = "24";
+
+  nixpkgs.config.packageOverrides = pkgs: {
+    catppuccin-gtk = pkgs.catppuccin-gtk.override {
+      accents = ["blue"];
+      size = "standard";
+      variant = "mocha";
+    };
+  };
+
   environment.systemPackages = with pkgs; [
     wget
     pipewire
     wireplumber
-    inputs.helium.packages.${pkgs.system}.default
     wl-clipboard
     nbfc-linux
-    # pkgsUnstable.mangowc
+    git
+    gh
+    neovim
+    ripgrep
+    nodejs
+    gcc
+    tree-sitter
+    devenv
+    kitty
+    foot
+    mpv
+    fuzzel
+    fnott
+    swaylock-effects
+    lxqt.lxqt-policykit
+    udiskie
+    cliphist
+    swayidle
+    easyeffects
+    pcmanfm
+    libnotify
+    wayfreeze
+    grim
+    slurp
+    brightnessctl
+    playerctl
+    gammastep
+    starship
+    zoxide
+    fzf
+    duf
+    eza
+    dua
+    fd
+    bat
+    lazygit
+    bluetui
+    wiremix
+    fastfetch
+    impala
+    delta
+    mediainfo
+    trash-cli
+    exiftool
+    p7zip
+    gnutar
+    gzip
+    xz
+    bzip2
+    zstd
+    lz4
+    poppler-utils
+    glib
+    jq
+    helium
+    yaziCustom
+    nixd
+    alejandra
+    lua-language-server
+    lua
+    prettier
+    tombi
+    yaml-language-server
+    vscode-json-languageserver
+    devenv
+    catppuccin-gtk
+    catppuccin-cursors.macchiatoTeal
+    claude-code
+    tty-clock
+    bottom
+    (callPackage ./limusic.nix {})
+    xarchiver
+    python3
+    wireguard-tools
+    procs
+    unzip
+    xdg-utils
+    perlPackages.FileMimeInfo # xdg-open (mode generic) butuh `mimetype`
   ];
 
   environment.etc."nbfc/nbfc.json".text = ''
@@ -241,22 +299,48 @@ in
     enable = true;
     description = "NoteBook FanControl service";
     serviceConfig.Type = "simple";
-    path = [ pkgs.kmod ];
-
+    path = [pkgs.kmod];
     script = "${pkgs.nbfc-linux}/bin/nbfc_service --config-file '/etc/nbfc/nbfc.json'";
-
-    wantedBy = [ "multi-user.target" ];
+    wantedBy = ["multi-user.target"];
   };
 
+  xdg.portal = {
+    enable = true;
+    extraPortals = [pkgs.xdg-desktop-portal-wlr];
+  };
+
+  virtualisation.docker = {
+    enable = true;
+    storageDriver = "btrfs";
+  };
+
+  # Enable MangoWM
+  programs.mango.enable = true;
+
+  environment.loginShellInit = ''
+    if [ "$(tty)" = /dev/tty1 ]; then
+      eval "$(systemctl --user show-environment | while IFS='=' read -r key value; do
+        case "$key" in
+          XDG_DATA_DIRS|XDG_CONFIG_DIRS|PATH)
+            printf 'export %s=%q\n' "$key" "$value"
+            ;;
+        esac
+      done)"
+      exec mango
+    fi
+  '';
+
   fonts.packages = with pkgs; [
-    nerd-fonts.fantasque-sans-mono
+    udev-gothic-nf
+    noto-fonts-cjk-sans
+    noto-fonts-cjk-serif
   ];
   fonts.fontconfig = {
     enable = true;
     defaultFonts = {
-      sansSerif = [ "Noto Sans CJK JP" ];
-      serif = [ "Noto Serif CJK JP" ];
-      monospace = [ "FantasqueSansM Nerd Font" ];
+      sansSerif = ["Noto Sans CJK JP"];
+      serif = ["Noto Serif CJK JP"];
+      monospace = ["UdevGothic NF"];
     };
   };
 
@@ -264,70 +348,46 @@ in
     enable = true;
     enableSSHSupport = true;
   };
-  programs.dconf.enable = true;
-  programs.mango.enable = true;
-  programs.nix-index.enable = true;
-  programs.nix-index-database.comma.enable = true;
+  programs.dconf = {
+    enable = true;
+    profiles.user.databases = [
+      {
+        settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+      }
+    ];
+  };
+
   programs.zsh = {
     enable = true;
     enableCompletion = false;
   };
-  programs.obs-studio = {
-    enable = true;
-    package = (
-      pkgs.obs-studio.override {
-        cudaSupport = true;
-      }
-    );
 
-    plugins = with pkgs.obs-studio-plugins; [
-      wlrobs
-      obs-backgroundremoval
-      obs-pipewire-audio-capture
-      obs-gstreamer
-      obs-vkcapture
-    ];
-  };
-  programs.obs-studio.enableVirtualCamera = true;
+  services.openssh.enable = true;
 
-  networking.firewall = {
-    enable = true;
-    allowedTCPPorts = [ 22 ];
-    # allowedUDPPorts = [ ... ];
-  };
-
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = true;
-    settings = {
-      General = {
-        FastConnectable = "true";
-        Experimental = "true";
-      };
-      Policy = {
-        AutoEnable = "true";
-      };
+  networking.firewall.allowedTCPPorts = [22];
+  networking.firewall.allowedUDPPorts = [];
+  networking.wg-quick.interfaces = {
+    wg0 = {
+      autostart = false;
+      configFile = "/secret/wg0.conf";
     };
   };
 
+  nix.settings = {
+    experimental-features = ["nix-command" "flakes"];
+    connect-timeout = 5;
+    stalled-download-timeout = 10;
+    narinfo-cache-negative-ttl = 300;
+    fallback = true;
+  };
   nix.gc = {
     automatic = true;
     dates = "weekly";
-    options = "--delete-older-than 14d";
+    options = "--delete-older-than 7d";
   };
   nix.optimise = {
     automatic = true;
-    dates = [ "weekly" ];
-  };
-  nix.extraOptions = ''
-    !include /home/nnonne/.config/nix/nix.conf
-  '';
-  nix.settings = {
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-    auto-optimise-store = true;
+    dates = ["weekly"];
   };
 
   services.xserver.videoDrivers = [
@@ -338,8 +398,7 @@ in
   hardware.graphics = {
     enable = true;
     extraPackages = with pkgs; [
-      intel-media-driver # For Broadwell (2014) or newer processors. LIBVA_DRIVER_NAME=iHD
-      intel-vaapi-driver # For older processors. LIBVA_DRIVER_NAME=i965
+      intel-media-driver
     ];
   };
   hardware.nvidia = {
@@ -361,59 +420,30 @@ in
   };
 
   security.polkit.enable = true;
-  security.pam.services.swaylock = { };
-
-  xdg.portal = {
-    enable = true;
-    wlr.enable = true;
-    extraPortals = with pkgsUnstable; [
-      xdg-desktop-portal-termfilechooser
-      pkgs.xdg-desktop-portal-gtk
-    ];
-    config.common = {
-      "org.freedesktop.impl.portal.FileChooser" = "termfilechooser";
-      "org.freedesktop.impl.portal.Settings" = "gtk";
-    };
-  };
-
-  swapDevices = [
-    {
-      device = "/var/lib/swapfile";
-      size = 16 * 1024;
-    }
-  ];
+  security.pam.services.swaylock = {};
 
   systemd.tmpfiles.rules = [
     "d      /home/nnonne/Downloads    0755  nnonne  wheel  -    -"
     "h      /home/nnonne/Downloads    -     -       -      -    +C"
   ];
 
-  # If you want nvidia seperated on a different nix-build
-  # specialisation = {
-  #   nvidia.configuration = {
-  #     services.xserver.videoDrivers = [ "nvidia" ];
-  #     hardware.graphics.enable = true;
-  #     hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.stable;
-  #     hardware.nvidia.modesetting.enable = true;
-  #     hardware.nvidia.open = false;
-  #     hardware.nvidia.prime = {
-  #       sync.enable = true;
-  #       nvidiaBusId = "PCI:1:0:0";
-  #       intelBusId = "PCI:0:2:0";
-  #     };
-  #   };
-  # };
+  # hardware-configuration.nix dilarang diedit; opsi list di-merge oleh module system.
+  fileSystems =
+    lib.genAttrs ["/" "/home" "/nix"] (_: {options = ["compress=zstd" "noatime"];})
+    // {
+      "/home/nnonne/harddrive".options = ["x-systemd.automount" "x-systemd.idle-timeout=60"];
+    };
 
-  fileSystems."/mnt/harddrive" = {
-    device = "/dev/disk/by-uuid/7AFEF567FEF51C57";
-    fsType = "ntfs3";
-    options = [
-      "uid=1000"
-      "gid=100"
-      "rw"
-      "nofail"
-    ];
-  };
+  # zswap: cache terkompresi di depan swapfile yang sudah ada.
+  boot.kernelParams = [
+    "zswap.enabled=1"
+    "zswap.compressor=zstd"
+    "zswap.max_pool_percent=20"
+  ];
 
-  system.stateVersion = "26.05";
+  services.journald.settings.Journal.SystemMaxUse = "200M";
+
+  documentation.nixos.enable = false;
+
+  system.stateVersion = "26.11";
 }
