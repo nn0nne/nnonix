@@ -54,6 +54,8 @@ $line_break\
 $status\
 $character"""
 
+palette = "catppuccin_mocha"
+
 command_timeout = 5000
 scan_timeout = 5000
 
@@ -68,53 +70,53 @@ $character\
 [git_branch]
 symbol = " "
 format = '\[[$symbol$branch]($style)\]'
-style = 'bold iris'
-truncation_length = 12                  # shorten long branch names
-truncation_symbol = '…'
+style = "bold iris"
+truncation_length = 12  # shorten long branch names
+truncation_symbol = "…"
 always_show_remote = false
 
 [git_commit]
 format = '\[[\($hash$tag\)]($style)\]'
-tag_symbol = '  '
-commit_hash_length = 7                 # show first 7 chars
-tag_disabled = true                    # disable tags for simplicity
-style = 'bold foam'
+tag_symbol = "  "
+commit_hash_length = 7  # show first 7 chars
+tag_disabled = true  # disable tags for simplicity
+style = "bold foam"
 
 [git_state]
 format = '\[[$state ($progress_current/$progress_total)]($style)\]'
-style = 'bold gold'
-merge = '🔀'
-rebase = '🛠'
-cherry_pick = '🍒'
-bisect = '🔍'
-am = '📫'
-am_or_rebase = '🔧'
+style = "bold gold"
+merge = "🔀"
+rebase = "🛠"
+cherry_pick = "🍒"
+bisect = "🔍"
+am = "📫"
+am_or_rebase = "🔧"
 
 [git_status]
 format = '([\[$all_status - $ahead_behind\]]($style))'
-style = 'bold rose'
-staged = '[++($count)](foam)'
-modified = '[~($count)](gold)'
-deleted = '[✘($count)](love)'
-renamed = '[»($count)](pine)'
-untracked = '[?($count)](iris)'
-conflicted = '[⚡($count)](love)'
-stashed = '[💾($count)](pine)'
-ahead = '⇡${count}'
-behind = '⇣${count}'
-diverged = '⇕⇡${ahead_count}⇣${behind_count}'
-up_to_date = '✓'
+style = "bold rose"
+staged = "[++($count)](foam)"
+modified = "[~($count)](gold)"
+deleted = "[✘($count)](love)"
+renamed = "[»($count)](pine)"
+untracked = "[?($count)](iris)"
+conflicted = "[⚡($count)](love)"
+stashed = "[💾($count)](pine)"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+up_to_date = "✓"
 
 [git_metrics]
 disabled = false
 format = '\[[+$added]($added_style)/[-$deleted]($deleted_style)\]'
-added_style = 'bold foam'
-deleted_style = 'bold love'
+added_style = "bold foam"
+deleted_style = "bold love"
 only_nonzero_diffs = true
 ignore_submodules = true
 
 [fill]
-symbol = ' '
+symbol = " "
 
 # Make prompt a single line instead of two lines
 [line_break]
@@ -209,7 +211,7 @@ shell = ["zsh"]
 command = "printf $(date +%H%M)"
 when = true
 style = "bold foam"
-format = "[$output]($style) "    # Exactly one trailing space to separate it from the battery component
+format = "[$output]($style) "  # Exactly one trailing space to separate it from the battery component
 shell = ["zsh"]
 
 [custom.docker]
@@ -275,10 +277,9 @@ disabled = true
 symbol = " "
 # format = '\[[$symbol$state( \($name\))]($style)\]'
 format = '\[[$symbol $state ]($style)\]'
-impure_msg = "⬡"                         # Open hexagon for impure (accessible system)
-pure_msg = "⬢"                           # Solid hexagon for pure (isolated system)
+impure_msg = "⬡"  # Open hexagon for impure (accessible system)
+pure_msg = "⬢"  # Solid hexagon for pure (isolated system)
 unknown_msg = "?"
-
 
 [dart]
 symbol = " "
@@ -287,6 +288,10 @@ format = '\[[$symbol($version)]($style)\]'
 [docker_context]
 symbol = " "
 format = '\[[$symbol$context]($style)\]'
+
+[dotnet]
+symbol = " "
+format = '\[[$symbol($version)(🎯 $tfm)]($style)\]'
 
 [gradle]
 symbol = " "
@@ -314,9 +319,6 @@ format = '\[[$indicator]($style)\]'
 [sudo]
 symbol = " "
 format = '\[[as $symbol]($style)\]'
-
-
-palette = "catppuccin_mocha"
 
 [palettes.catppuccin_latte]
 rosewater = "#dc8a78"
