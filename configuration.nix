@@ -306,6 +306,7 @@ in {
     xdg-utils
     perlPackages.FileMimeInfo # xdg-open (mode generic) butuh `mimetype`
     vesktop
+    kdePackages.fcitx5-configtool
   ];
 
   environment.etc."nbfc/nbfc.json".text = ''
@@ -473,6 +474,12 @@ in {
   services.journald.settings.Journal.SystemMaxUse = "200M";
 
   documentation.nixos.enable = false;
+
+  i18n.inputMethod = {
+    enable = true;
+    type = "fcitx5";
+    fcitx5.addons = with pkgs; [fcitx5-mozc];
+  };
 
   system.stateVersion = "26.11";
 }

@@ -1,5 +1,5 @@
 format = """
-${custom.cat}$cmd_duration$fill${custom.docker}${custom.time_day}${custom.time_date}${custom.time_clock}$battery${custom.inhibit}| ${custom.bluetooth}${custom.wifi}${custom.profile}${custom.vesktop}\
+${custom.cat}$cmd_duration$fill${custom.docker}${custom.time_day}${custom.time_date}${custom.time_clock}$battery${custom.inhibit}| ${custom.bluetooth}${custom.wifi}${custom.vesktop}\
 $line_break\
 ${custom.devenv}\
 $username\
@@ -170,21 +170,22 @@ style = "bold pine"
 format = "[$output]($style) "
 shell = ["zsh"]
 
-[custom.profile]
-command = '''
-profile=$(tlpctl get)
-if [ "$profile" = "performance" ]; then
-    echo "(🔥_🔥)"
-elif [ "$profile" = "power-saver" ]; then
-    echo "(つ_-)"
-else
-    echo "(・_・)"
-fi
-'''
-when = "command -v tlpctl"
-style = "bold rose"
-format = "[$output]($style) "
-shell = ["zsh"]
+# [custom.profile]
+# command = '''
+# # D-Bus directly: `tlpctl get` costs ~200ms on every prompt
+# profile=$(busctl --system get-property org.freedesktop.UPower.PowerProfiles /org/freedesktop/UPower/PowerProfiles org.freedesktop.UPower.PowerProfiles ActiveProfile)
+# if [ "$profile" = 's "performance"' ]; then
+#     echo "(🔥_🔥)"
+# elif [ "$profile" = 's "power-saver"' ]; then
+#     echo "(つ_-)"
+# else
+#     echo "(・_・)"
+# fi
+# '''
+# when = "command -v tlpctl"
+# style = "bold rose"
+# format = "[$output]($style) "
+# shell = ["zsh"]
 
 [custom.time_day]
 command = "printf 0$(date +%u)"

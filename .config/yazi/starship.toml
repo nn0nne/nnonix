@@ -48,7 +48,7 @@ $lua\
 $jobs\
 $env_var\
 $crystal\
-$fill${custom.docker}${custom.time_day}${custom.time_date}${custom.time_clock}$battery${custom.inhibit}| ${custom.bluetooth}${custom.wifi}${custom.profile}${custom.vesktop}\
+$fill${custom.docker}${custom.time_day}${custom.time_date}${custom.time_clock}$battery${custom.inhibit}| ${custom.bluetooth}${custom.wifi}${custom.vesktop}\
 """
 
 palette = "catppuccin_mocha"
@@ -167,21 +167,21 @@ style = "bold pine"
 format = "[$output]($style) "
 shell = ["zsh"]
 
-[custom.profile]
-command = '''
-profile=$(tlpctl get)
-if [ "$profile" = "performance" ]; then
-    echo "(🔥_🔥)"
-elif [ "$profile" = "power-saver" ]; then
-    echo "(つ_-)"
-else
-    echo "(・_・)"
-fi
-'''
-when = "command -v tlpctl"
-style = "bold rose"
-format = "[$output]($style) "
-shell = ["zsh"]
+# [custom.profile]
+# command = '''
+# profile=$(tlpctl get)
+# if [ "$profile" = "performance" ]; then
+#     echo "(🔥_🔥)"
+# elif [ "$profile" = "power-saver" ]; then
+#     echo "(つ_-)"
+# else
+#     echo "(・_・)"
+# fi
+# '''
+# when = "command -v tlpctl"
+# style = "bold rose"
+# format = "[$output]($style) "
+# shell = ["zsh"]
 
 [custom.time_day]
 command = "printf 0$(date +%u)"
