@@ -77,7 +77,10 @@ in {
   services.thermald.enable = true;
   services.gvfs.enable = true;
   services.cloudflare-warp.enable = true;
-  services.tailscale.enable = true;
+  services.tailscale = {
+    enable = true;
+    extraSetFlags = ["--accept-dns=false"];
+  };
   services.tlp = {
     enable = true;
     settings = {
