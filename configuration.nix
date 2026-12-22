@@ -25,6 +25,7 @@
   };
 in {
   imports = [
+    ./tmux.nix
     ./hardware-configuration.nix
     ./agents.nix
     inputs.mangowm.nixosModules.mango
