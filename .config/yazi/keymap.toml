@@ -161,7 +161,7 @@ keymap = [
 
   # Goto
   { on = ["g", "h"], run = "cd ~", desc = "Go home" },
-  { on = ["g", "c"], run = "cd ~/.config", desc = "Go to ~/.config" },
+  { on = ["g", "c"], run = "cd ~/nnonix/.config", desc = "Go to ~/.config" },
   { on = ["g", "d"], run = "cd ~/Downloads", desc = "Go to ~/Downloads" },
   { on = ["g", "t"], run = "plugin trash", desc = "Go to trash bin" },
   { on = ["g", "<Space>"], run = "cd --interactive", desc = "Jump interactively" },

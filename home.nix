@@ -27,6 +27,7 @@
     "yazi"
     "zsh"
     "starship.toml"
+    "tmux"
   ];
 
   baseConfigs = builtins.listToAttrs (
