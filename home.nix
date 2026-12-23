@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: let
   dotfiles = "${config.home.homeDirectory}/nnonix/.config";
@@ -84,6 +85,24 @@ in {
   home.username = "nnonne";
   home.homeDirectory = "/home/nnonne";
   home.stateVersion = "26.11";
+
+  home.pointerCursor = {
+    gtk.enable = true;
+    name = "catppuccin-mocha-blue-cursors";
+    package = pkgs.catppuccin-cursors.mochaBlue;
+    size = 24;
+  };
+
+  gtk = {
+    enable = true;
+    iconTheme = {
+      name = "Papirus-Dark";
+      package = pkgs.catppuccin-papirus-folders.override {
+        flavor = "mocha";
+        accent = "blue";
+      };
+    };
+  };
 
   xdg.configFile = baseConfigs;
 

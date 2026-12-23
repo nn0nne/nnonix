@@ -292,7 +292,7 @@ in {
     vscode-json-languageserver
     devenv
     catppuccin-gtk
-    catppuccin-cursors.macchiatoTeal
+    catppuccin-cursors.mochaBlue
     claude-code
     osuStable
     tty-clock
