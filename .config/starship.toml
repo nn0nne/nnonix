@@ -58,6 +58,8 @@ palette = "catppuccin_mocha"
 
 command_timeout = 500
 scan_timeout = 30
+# do not wake the sleeping HDD through the ~/Music, ~/Pictures, ~/Videos symlinks
+follow_symlinks = false
 
 # Don't print a new line at the start of the prompt
 add_newline = true
