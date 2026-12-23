@@ -39,7 +39,7 @@
     options = ["fmask=0077" "dmask=0077"];
   };
 
-  fileSystems."/home/nnonne/harddrive" = {
+  fileSystems."/mnt/harddrive" = {
     device = "/dev/disk/by-uuid/7AFEF567FEF51C57";
     fsType = "ntfs3";
     options = [

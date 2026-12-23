@@ -462,7 +462,7 @@ in {
   fileSystems =
     lib.genAttrs ["/" "/home" "/nix"] (_: {options = ["compress=zstd" "noatime"];})
     // {
-      "/home/nnonne/harddrive".options = ["x-systemd.automount" "x-systemd.idle-timeout=60"];
+      "/mnt/harddrive".options = ["x-systemd.automount" "x-systemd.idle-timeout=60"];
     };
 
   # zswap: cache terkompresi di depan swapfile yang sudah ada.
