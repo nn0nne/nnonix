@@ -87,6 +87,7 @@ in {
   home.stateVersion = "26.11";
 
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     name = "catppuccin-mocha-blue-cursors";
     package = pkgs.catppuccin-cursors.mochaBlue;
