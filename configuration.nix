@@ -225,6 +225,7 @@ in {
     pipewire
     wireplumber
     wl-clipboard
+    wl-clip-persist
     nbfc-linux
     git
     gh
