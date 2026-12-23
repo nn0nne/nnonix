@@ -53,8 +53,8 @@ $fill${custom.docker}${custom.time_day}${custom.time_date}${custom.time_clock}$b
 
 palette = "catppuccin_mocha"
 
-command_timeout = 5000
-scan_timeout = 5000
+command_timeout = 500
+scan_timeout = 30
 
 # Don't print a new line at the start of the prompt
 add_newline = true
