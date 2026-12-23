@@ -19,7 +19,22 @@ alias celluloid="env DRI_PRIME=0 celluloid"
 alias lg="lazygit"
 alias cal="cal -y -m"
 alias cc="caveman claude"
-alias ds="devenv shell --"
+# dr exits with 75, and ds then enters a fresh devenv shell
+ds() {
+    local rc
+    while true; do
+        DS_LOOP=1 devenv shell --no-reload -- "$@"
+        rc=$?
+        (( rc == 75 )) || return $rc
+    done
+}
+dr() {
+    if [[ -z $DS_LOOP ]]; then
+        print -u2 "dr: only works inside a shell started with ds"
+        return 1
+    fi
+    exit 75
+}
 
 alias syscheck='watch -n 2 "echo \"=== SYSTEM STATUS ===\" && free -h | awk '\''NR==2{print \"RAM Used/Total: \" \$3 \" / \" \$2 \" (Available: \" \$7 \")\"} NR==3{print \"Swap Used/Total: \" \$3 \" / \" \$2}'\'' && echo \"--- TEMPERATURES ---\" && sensors 2>/dev/null | grep -E '\''Core|Tctl|edge|junction'\''"'
 alias batt='~/.config/mango/scripts/batt'
