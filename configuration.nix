@@ -117,7 +117,7 @@ in {
       SATA_LINKPWR_ON_BAT = "med_power_with_dipm";
       SATA_LINKPWR_DENYLIST = "host1";
       AHCI_RUNTIME_PM_ON_AC = "on";
-      AHCI_RUNTIME_PM_ON_BAT = "auto";
+      AHCI_RUNTIME_PM_ON_BAT = "on";
       AHCI_RUNTIME_PM_TIMEOUT = 15;
 
       DISK_IDLE_SECS_ON_AC = 0;
@@ -461,7 +461,7 @@ in {
   fileSystems =
     lib.genAttrs ["/" "/home" "/nix"] (_: {options = ["compress=zstd" "noatime"];})
     // {
-      "/home/nnonne/harddrive".options = ["x-systemd.automount" "x-systemd.idle-timeout=60"];
+      "/home/nnonne/harddrive".options = ["x-systemd.automount"];
     };
 
   # zswap: cache terkompresi di depan swapfile yang sudah ada.
