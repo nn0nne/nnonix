@@ -2,5 +2,4 @@
 .config/zsh/.zim/
 .config/zsh/.zcompdump*
 *.zwc
-.config/nvim.bak/
 .config/tmux/plugins/
