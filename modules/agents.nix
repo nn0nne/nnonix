@@ -1,8 +1,8 @@
 {pkgs, ...}: {
-  # Tooling untuk agent coding (claude-code dipasang di configuration.nix,
-  # pi lewat Home Manager di pi.nix).
+  # Tooling untuk agent coding (claude-code dipasang di packages.nix,
+  # pi lewat Home Manager di home/pi.nix).
   environment.systemPackages = [
-    (pkgs.callPackage ./caveman.nix {})  ];
+    (pkgs.callPackage ../pkgs/caveman.nix {})  ];
 
   # Matikan telemetri caveman (default-nya menyala). Standar DO_NOT_TRACK.
   environment.variables.DO_NOT_TRACK = "1";
