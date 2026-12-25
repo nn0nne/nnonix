@@ -22,3 +22,20 @@ autoload -Uz add-zsh-hook
 add-zsh-hook precmd cleanup_devenv_prompt
 
 
+# Transient prompt: once a command is entered, redraw its prompt with starship's
+# "transient" profile so copied scrollback does not carry the full prompt.
+_transient_prompt_on() {
+    [[ $CONTEXT == start ]] || return 0 # continuation lines must not overwrite the saved prompt
+    _full_prompt=$PROMPT _full_rprompt=$RPROMPT
+    PROMPT='$(starship prompt --profile transient --terminal-width="$COLUMNS" --status="$STARSHIP_CMD_STATUS" --cmd-duration="${STARSHIP_DURATION:-}")'
+    RPROMPT=''
+    zle reset-prompt
+}
+_transient_prompt_off() {
+    (( ${+_full_prompt} )) || return 0
+    PROMPT=$_full_prompt RPROMPT=$_full_rprompt
+    unset _full_prompt _full_rprompt
+}
+autoload -Uz add-zle-hook-widget
+add-zle-hook-widget line-finish _transient_prompt_on
+add-zsh-hook precmd _transient_prompt_off

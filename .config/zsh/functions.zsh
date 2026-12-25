@@ -10,13 +10,28 @@ function chpwd-osc7-pwd() {
 }
 add-zsh-hook -Uz chpwd chpwd-osc7-pwd
 
+# yazi; pressing ! makes this shell cd to yazi's directory instead of nesting a new shell
+y() {
+    local tmp dir
+    tmp=$(mktemp) || return
+    YAZI_CD_FILE=$tmp command yazi "$@"
+    IFS= read -r dir < "$tmp" && builtin cd -- "$dir"
+    command rm -f -- "$tmp"
+}
 
-update_wallpaper() {
-    if [ -z "$1" ]; then
-        echo "Usage: update_wallpaper /path/to/image.png"
+# dr exits with 75, and ds then enters a fresh devenv shell
+ds() {
+    local rc
+    while true; do
+        DS_LOOP=1 devenv shell --no-reload -- "$@"
+        rc=$?
+        (( rc == 75 )) || return $rc
+    done
+}
+dr() {
+    if [[ -z $DS_LOOP ]]; then
+        print -u2 "dr: only works inside a shell started with ds"
         return 1
     fi
-    cp "$1" ~/.config/mango/wallpaper.png
-    pkill swaybg; swaybg -i ~/.config/mango/wallpaper.png -m fit >/dev/null 2>&1 &
-    sudo cp "$1" /boot/wallpaper.png
+    exit 75
 }

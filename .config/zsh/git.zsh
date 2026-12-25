@@ -1,6 +1,5 @@
 # git auto fetch
 export GIT_AUTO_FETCH_INTERVAL=30
-export GIT_AUTO_FETCH_CACHE_FILE="${XDG_CACHE_HOME:-$HOME/.cache}/git_fetch_time"
 _git_auto_fetch() {
     git rev-parse --is-inside-work-tree &>/dev/null || return 0
     git remote get-url origin &>/dev/null || return 0
