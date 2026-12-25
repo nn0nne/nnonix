@@ -66,7 +66,7 @@ add_newline = true
 
 [profiles]
 transient = """
-${custom.cat} ${custom.time_day}${custom.time_date}${custom.time_clock}$cmd_duration\
+${custom.cat} $directory${custom.time_day}${custom.time_date}${custom.time_clock}$cmd_duration\
 $line_break\
 $character\
 """
@@ -149,7 +149,7 @@ format = "[$path](bold iris)[$read_only]($read_only_style) "
 home_symbol = "~"
 
 [cmd_duration]
-format = " took [$duration]($style)"
+format = "[$duration]($style)"
 style = "bold gold"
 disabled = false
 
