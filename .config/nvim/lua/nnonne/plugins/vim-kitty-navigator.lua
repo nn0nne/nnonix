@@ -1,5 +1,6 @@
 return {
   "knubie/vim-kitty-navigator",
+  cond = vim.env.TMUX == nil, -- di dalam tmux: vim-tmux-navigator
   event = "VeryLazy",
   config = function()
     if os.getenv("TERM") == "xterm-kitty" or os.getenv("KITTY_WINDOW_ID") then
