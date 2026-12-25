@@ -4,7 +4,7 @@
 #:schema https://yazi-rs.github.io/schemas/keymap.json
 
 [mgr]
-prepend_keymap = [{ on = "!", for = "unix", run = 'shell "zoxide add \".\" && $SHELL" --block', desc = "Open $SHELL here" }, { on = [
+prepend_keymap = [{ on = "!", for = "unix", run = 'shell "if [ -n \"$YAZI_CD_FILE\" ]; then pwd > \"$YAZI_CD_FILE\" && ya emit quit --no-cwd-file; else zoxide add . && $SHELL; fi" --block', desc = "Quit and cd here" }, { on = [
   "C",
   "x",
 ], run = 'shell "chmod +x \"$@\"" --block', desc = "chmod +x" }, { on = [
