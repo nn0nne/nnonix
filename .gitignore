@@ -3,3 +3,6 @@
 .config/zsh/.zcompdump*
 *.zwc
 .config/tmux/plugins/
+
+# env pribadi, jangan sampai ter-push oleh rebuild.sh
+.config/zsh/.zsh_env
