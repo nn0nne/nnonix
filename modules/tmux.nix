@@ -1,4 +1,4 @@
-{lib, ...}: {
+{lib, pkgs, ...}: {
   # Overlay global (home-manager useGlobalPkgs=true), jadi pkgs.tmux di mana pun ikut 3.8a.
   nixpkgs.overlays = [
     (final: prev: let
@@ -22,5 +22,10 @@
     })
   ];
 
-  programs.tmux.enable = true;
+  # Bukan programs.tmux: modul itu menulis /etc/tmux.conf yang menimpa default tmux.
+  environment.systemPackages =
+    [pkgs.tmux]
+    ++ (with pkgs.tmuxPlugins; [catppuccin cpu vim-tmux-navigator resurrect continuum]);
+  # dipanggil dari .config/tmux/tmux.conf
+  environment.pathsToLink = ["/share/tmux-plugins"];
 }
