@@ -100,5 +100,6 @@ in {
     perlPackages.FileMimeInfo # xdg-open (mode generic) butuh `mimetype`
     vesktop
     kdePackages.fcitx5-configtool
+    lm_sensors
   ];
 }
