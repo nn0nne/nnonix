@@ -26,7 +26,7 @@
       url = "github:lukasl-dev/pi.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Sengaja tanpa nixpkgs.follows: cache cachix nix-gaming dibuat untuk nixpkgs miliknya.
+    # Hanya dipakai untuk modul pipewireLowLatency.
     nix-gaming.url = "github:fufexan/nix-gaming";
   };
   outputs = {
@@ -46,7 +46,6 @@
       modules = [
         ./configuration.nix
         inputs.nix-gaming.nixosModules.pipewireLowLatency
-        inputs.nix-gaming.nixosModules.platformOptimizations
         home-manager.nixosModules.home-manager
         {
           home-manager.useGlobalPkgs = true;

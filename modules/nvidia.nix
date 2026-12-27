@@ -9,7 +9,6 @@
   ];
   hardware.graphics = {
     enable = true;
-    enable32Bit = true; # osu-stable (wine/proton) butuh driver GL 32-bit
     extraPackages = with pkgs; [
       intel-media-driver
     ];
