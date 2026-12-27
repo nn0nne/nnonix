@@ -8,8 +8,31 @@
     limine = {
       enable = true;
       maxGenerations = 10;
+      # Catppuccin Mocha, aksen blue (nilai dari github.com/catppuccin/limine)
+      style = {
+        wallpapers = []; # tanpa wallpaper: latar polos warna base
+        interface = {
+          brandingColor = "89b4fa";
+          helpColor = "89b4fa";
+          helpColorBright = "89b4fa";
+        };
+        graphicalTerminal = {
+          palette = "1e1e2e;f38ba8;a6e3a1;f9e2af;89b4fa;f5c2e7;94e2d5;cdd6f4";
+          brightPalette = "585b70;f38ba8;a6e3a1;f9e2af;89b4fa;f5c2e7;94e2d5;cdd6f4";
+          background = "1e1e2e";
+          foreground = "cdd6f4";
+          brightBackground = "585b70";
+          brightForeground = "cdd6f4";
+        };
+      };
     };
   };
+
+  # TTY: hanya warna 0 (latar) yang diganti ke Mocha base, 15 lainnya default kernel.
+  console.colors = [
+    "1e1e2e" "aa0000" "00aa00" "aa5500" "0000aa" "aa00aa" "00aaaa" "aaaaaa"
+    "555555" "ff5555" "55ff55" "ffff55" "5555ff" "ff55ff" "55ffff" "ffffff"
+  ];
 
   # Kernel stable terbaru, bukan LTS bawaan nixpkgs.
   boot.kernelPackages = pkgs.linuxPackages_latest;
