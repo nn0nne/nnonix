@@ -27,7 +27,15 @@ in {
     nodejs
     gcc
     tree-sitter
-    devenv
+    # devenv
+    # shortcut: hapus override ini begitu nixpkgs#607650 masuk nixos-unstable.
+    (devenv.override {
+      nixVersions =
+        pkgs.nixVersions
+        // {
+          nixComponents_git = pkgs.nixVersions.nixComponents_git.overrideScope (_: _: {libgit2 = pkgs.libgit2;});
+        };
+    })
     kitty
     foot
     mpv
@@ -84,7 +92,6 @@ in {
     tombi
     yaml-language-server
     vscode-json-languageserver
-    devenv
     catppuccin-gtk
     catppuccin-cursors.mochaBlue
     claude-code
