@@ -99,4 +99,13 @@
   services.journald.settings.Journal.SystemMaxUse = "200M";
 
   documentation.nixos.enable = false;
+
+  # Batasi build nix supaya laptop tidak kepanasan (maks. 6 dari 12 thread).
+  nix.settings = {
+    max-jobs = 2;
+    cores = 3;
+  };
+  nix.daemonCPUSchedPolicy = "batch";
+  nix.daemonIOSchedClass = "idle";
+  systemd.services.nix-daemon.serviceConfig.CPUQuota = "600%";
 }
