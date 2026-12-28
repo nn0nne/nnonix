@@ -110,5 +110,6 @@ in {
     lm_sensors
     onlyoffice-desktopeditors
     zathura
+    typst
   ];
 }
