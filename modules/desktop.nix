@@ -29,7 +29,6 @@
   services.pipewire = {
     enable = true;
     pulse.enable = true;
-    lowLatency.enable = true;
   };
   security.rtkit.enable = true;
 

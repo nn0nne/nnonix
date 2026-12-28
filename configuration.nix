@@ -7,7 +7,6 @@
     ./modules/power.nix
     ./modules/nvidia.nix
     ./modules/desktop.nix
-    ./modules/gaming.nix
     ./modules/packages.nix
     ./modules/agents.nix
     ./modules/tmux.nix

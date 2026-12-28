@@ -26,8 +26,6 @@
       url = "github:lukasl-dev/pi.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Hanya dipakai untuk modul pipewireLowLatency.
-    nix-gaming.url = "github:fufexan/nix-gaming";
   };
   outputs = {
     self,
@@ -37,7 +35,6 @@
     yazi,
     claude-code,
     pi,
-    nix-gaming,
     ...
   } @ inputs: {
     nixosConfigurations.nnonne = nixpkgs.lib.nixosSystem {
@@ -45,7 +42,6 @@
       specialArgs = {inherit inputs;};
       modules = [
         ./configuration.nix
-        inputs.nix-gaming.nixosModules.pipewireLowLatency
         home-manager.nixosModules.home-manager
         {
           home-manager.useGlobalPkgs = true;
