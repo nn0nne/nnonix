@@ -109,7 +109,5 @@ in {
     kdePackages.fcitx5-configtool
     lm_sensors
     onlyoffice-desktopeditors
-    zathura
-    typst
   ];
 }
