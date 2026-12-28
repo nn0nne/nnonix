@@ -108,5 +108,6 @@ in {
     vesktop
     kdePackages.fcitx5-configtool
     lm_sensors
+    onlyoffice-desktopeditors
   ];
 }
