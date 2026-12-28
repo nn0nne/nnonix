@@ -21,11 +21,11 @@
 # Mengikuti PKGBUILD limusic-bin (AUR): ekstrak .deb rilis resmi ke $out.
 stdenv.mkDerivation rec {
   pname = "limusic";
-  version = "1.5.0";
+  version = "2.0.1";
 
   src = fetchurl {
     url = "https://github.com/SimoHypers/limusic/releases/download/v${version}/limusic_${version}_amd64.deb";
-    sha256 = "a4627e5b3eafcdcea89349590d28bc61a65fb3215f3a782cfab4d8997b31d4ed";
+    hash = "sha256-4O5KAxlHp5MwmGew76DEyv0UhrrnAztbaC3EsMiQyDM=";
   };
 
   nativeBuildInputs = [dpkg autoPatchelfHook wrapGAppsHook3];
