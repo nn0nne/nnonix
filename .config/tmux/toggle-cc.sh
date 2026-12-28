@@ -39,8 +39,10 @@ root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || root=$dir
 # sudah ada Claude untuk project ini: tampilkan lagi
 hidden=$(tmux list-panes -a -F '#{pane_id} #{@cc}' | root=$root awk '{id=$1; sub(/^[^ ]* /, "")} $0 == ENVIRON["root"] {print id; exit}')
 if [ -n "$hidden" ]; then
-    tmux join-pane -d -s "$hidden" -t "$pane" &&
-        tmux break-pane -W -s "$hidden" $(float) &&
+    # join-pane membelah pane dan mengubah layout: tukar tempat dengan float sementara
+    slot=$(tmux new-pane -A -P -F '#{pane_id}' -t "$pane" $(float) 'sleep 60') &&
+        tmux swap-pane -s "$hidden" -t "$slot" &&
+        tmux kill-pane -t "$slot" &&
         tmux select-pane -t "$hidden"
     exit
 fi
