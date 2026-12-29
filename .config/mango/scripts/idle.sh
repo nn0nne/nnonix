@@ -14,4 +14,4 @@ swayidle -w \
   timeout 600 'wlr-randr --output eDP-1 --off' \
   resume 'wlr-randr --output eDP-1 --on' \
   timeout 1800 'systemctl suspend' \
-  before-sleep 'swaylock --clock --indicator'
+  before-sleep 'swaylock --clock --indicator -f -C /home/nnonne/.config/swaylock/flavour.conf'
