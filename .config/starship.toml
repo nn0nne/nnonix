@@ -253,7 +253,7 @@ unknown_symbol = "󰂑 "
 empty_symbol = "󰂎 "
 
 [[battery.display]]
-threshold = 100
+threshold = 99 # penuh (100%) tidak ditampilkan
 style = "bold foam"
 
 [[battery.display]]
