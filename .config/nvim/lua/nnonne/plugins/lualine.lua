@@ -168,7 +168,8 @@ return {
           lualine_y = {
             { "datetime", style = "0%u%d%m%H%M" },
             function()
-              return require("battery").get_status_line()
+              local line = require("battery").get_status_line()
+              return line:find("100%", 1, true) and "" or line -- penuh tidak ditampilkan
             end,
           },
           lualine_z = { { "searchcount", maxcount = 999, timeout = 500 }, "selectioncount", "location", "progress" },

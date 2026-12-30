@@ -159,8 +159,14 @@ vim.lsp.config("*", {
     -- some clients support workspace diagnostics natively
     if client:supports_method("workspace/diagnostic", bufnr) then
       vim.lsp.buf.workspace_diagnostics({ client_id = client.id })
-    else
-      require("workspace-diagnostics").populate_workspace_diagnostics(client, bufnr)
     end
   end,
 })
+
+-- Manual only: this didOpens every project file into each server. Run on attach
+-- it kept tsc busy ~60s (3GB) before the first hover.
+vim.api.nvim_create_user_command("WorkspaceDiagnostics", function()
+  for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
+    require("workspace-diagnostics").populate_workspace_diagnostics(client, vim.api.nvim_get_current_buf())
+  end
+end, { desc = "Load all project files into the LSP servers" })
