@@ -313,9 +313,9 @@ git:
   # for more information.
   diffRenderers:
     - name: delta
-      command: delta --{{.colorScheme}} --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}" --syntax-theme={{if eq .colorScheme "dark"}}"Catppuccin Mocha"{{else}}"Catppuccin Latte"{{end}} {{if gt .width 160}}--side-by-side{{end}}
-    - type: rawGit
-      name: default
+      command: delta --{{.colorScheme}} --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}" --syntax-theme={{if eq .colorScheme "dark"}}"Catppuccin Mocha"{{else}}"Catppuccin Latte"{{end}}
+    - name: delta side-by-side
+      command: delta --{{.colorScheme}} --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}" --syntax-theme={{if eq .colorScheme "dark"}}"Catppuccin Mocha"{{else}}"Catppuccin Latte"{{end}} --side-by-side
   # Config relating to committing
   commit:
     # If true, pass '--signoff' flag when committing
