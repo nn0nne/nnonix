@@ -96,6 +96,7 @@ in {
 
   gtk = {
     enable = true;
+    theme.name = "catppuccin-mocha-blue-standard";
     iconTheme = {
       name = "Papirus-Dark";
       package = pkgs.catppuccin-papirus-folders.override {
