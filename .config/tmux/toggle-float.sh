@@ -5,7 +5,7 @@ pane=$1
 name=$2
 shift 2
 get() { tmux display -p -t "$pane" "$1"; }
-float() { echo '-x 80% -y 80% -X 10% -Y 10%'; }
+float() { echo '-x 100% -y 100% -X 0% -Y 0%'; }
 
 # pane tidak bisa dipindah saat window zoom: lepas dulu, pasang lagi saat script selesai
 zoomed=$(tmux list-panes -t "$pane" -F '#{?pane_zoomed_flag,#{pane_id},}' | grep .)
