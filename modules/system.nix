@@ -70,6 +70,7 @@
   services.udisks2.enable = true;
   services.fwupd.enable = true;
   services.fstrim.enable = true;
+  services.gnome.gnome-keyring.enable = true;
 
   users.users."nnonne" = {
     isNormalUser = true;

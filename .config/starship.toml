@@ -66,7 +66,7 @@ add_newline = true
 
 [profiles]
 transient = """
-${custom.cat} $directory${custom.time_day}${custom.time_date}${custom.time_clock}$cmd_duration\
+${custom.cat}$directory${custom.time_day}${custom.time_date}${custom.time_clock}$cmd_duration\
 $line_break\
 $character\
 """
@@ -199,11 +199,11 @@ format = "[$output]($style)"
 shell = ["zsh"]
 
 [custom.cat]
-command = 'echo "ᓚ₍ ^. ̫ .^₎"'
+command = 'echo "ᓚ₍ ^. ̫ .^₎ "'
 when = true
 shell = ["zsh"]
 style = "bold rose"
-format = "[$output]($style)"
+format = "[$output]($style) "
 
 [custom.time_date]
 command = "printf $(date +%d%m)"
@@ -253,7 +253,7 @@ unknown_symbol = "󰂑 "
 empty_symbol = "󰂎 "
 
 [[battery.display]]
-threshold = 99 # penuh (100%) tidak ditampilkan
+threshold = 99  # penuh (100%) tidak ditampilkan
 style = "bold foam"
 
 [[battery.display]]

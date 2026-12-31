@@ -105,7 +105,7 @@ in {
     unzip
     xdg-utils
     perlPackages.FileMimeInfo # xdg-open (mode generic) butuh `mimetype`
-    vesktop
+    inputs.yapfast.packages.${system}.default
     kdePackages.fcitx5-configtool
     lm_sensors
     onlyoffice-desktopeditors
