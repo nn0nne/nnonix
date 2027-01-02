@@ -16,7 +16,6 @@
     };
     yazi = {
       url = "github:sxyazi/yazi";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     claude-code = {
       url = "github:sadjow/claude-code-nix";
@@ -24,7 +23,6 @@
     };
     pi = {
       url = "github:lukasl-dev/pi.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     yapfast = {
       url = "github:yapfast/yapfast";

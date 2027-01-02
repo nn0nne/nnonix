@@ -143,6 +143,8 @@
   nix.settings = {
     max-jobs = 2;
     cores = 3;
+    extra-substituters = ["https://yazi.cachix.org"];
+    extra-trusted-public-keys = ["yazi.cachix.org-1:Dcdz63NZKfvUCbDGngQDAZq6kOroIrFoyO064uvLh8k="];
   };
   nix.daemonCPUSchedPolicy = "batch";
   nix.daemonIOSchedClass = "idle";
